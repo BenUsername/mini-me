@@ -1,0 +1,11 @@
+{
+  "name": "mini-me",
+  "version": "0.3.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.7.2"
+  }
+}
