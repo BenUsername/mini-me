@@ -56,4 +56,8 @@ The managed website creates a lightweight logistic preference profile and a port
 
 
 ## Adaptive interview
-The homepage asks up to 12 yes/no questions, branching on work context and SEO experience. It builds a local system prompt from explicit answers and compares the same Qwen model on the same test question. No interview answers or custom questions are transmitted by the homepage. The legacy MCP demo remains available independently.
+The homepage asks up to 12 yes/no questions, branching on work context and SEO experience. It builds a local system prompt from explicit answers and presents deterministic, explicitly illustrative comparisons based on the interview. No model is called on the homepage. No interview answers or custom questions are transmitted by the homepage. The legacy MCP demo remains available independently.
+
+
+## Cost policy
+The public interview and comparison run entirely in the browser without LLM inference. Hosted language-model inference is disabled (`/api/compare` returns HTTP 410). No AI Gateway key, paid provider, auto top-up, or server-side model download is required. Optional real-model experiments use local inference only. The legacy connector endpoints are lightweight functions; normal hosting quotas still apply. Do not enable metered inference without explicit approval and a verified spending limit.
