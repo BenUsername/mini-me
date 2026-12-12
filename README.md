@@ -53,3 +53,7 @@ In Chat, use **Compare to base model** for two actual responses from the same in
 
 ## Public free trial
 The managed website creates a lightweight logistic preference profile and a portable personalized system prompt from three public synthetic decisions. The optional browser trial compares the same Qwen2.5-0.5B-Instruct weights and the same unseen question with and without that prompt. It downloads quantized public weights and uses local WASM inference through Transformers.js; no paid API or confidential files. This is not fine-tuning or evidence that the model is neutral. The remote MCP endpoint is https://mini-me-ai.vercel.app/mcp; it exposes the demo choices, profile, scores and system prompts. It can be added as a custom connector in compatible clients. Public directory approval is separate. The private workspace remains available from the open-source banner.
+
+
+## Adaptive interview
+The homepage asks up to 12 yes/no questions, branching on work context and SEO experience. It builds a local system prompt from explicit answers and compares the same Qwen model on the same test question. No interview answers or custom questions are transmitted by the homepage. The legacy MCP demo remains available independently.
