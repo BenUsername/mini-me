@@ -2,7 +2,7 @@
 Open-source, local-first preference labeling and DPO training reference. No affiliation with Olesia. MIT licensed.
 
 ## Studio
-Open index.html directly in a browser (no installation), or visit the hosted site. No API, telemetry, cloud database or account. Browser storage is not encrypted: use a private OS account and export backups. Clear workspace removes labels from this browser. Notes never leave the browser. The download is a standalone HTML file; Wi-Fi is not needed for labeling. The Source links require internet.
+Open studio.html directly in a browser (no installation), or visit the hosted site. No API, telemetry, cloud database or account. Browser storage is not encrypted: use a private OS account and export backups. Clear workspace removes labels from this browser. Notes never leave the browser. The download is a standalone HTML file; Wi-Fi is not needed for labeling. The Source links require internet.
 
 Import Markdown or text files, optionally an Obsidian folder. Template drafts are intentionally rough, not AI-generated or automatically approved. Edit both answers, choose one or skip. Export standard prompt/chosen/rejected JSONL. Use separate projects or browser profiles to isolate work.
 
@@ -19,7 +19,7 @@ python train.py --model ./models/qwen3-4b --data preferences.jsonl --output ./ad
 Trainer uses DPO with LoRA and groups identical prompts in a seeded holdout. Model weights, dependencies and GPU must already be available to run offline. Do not claim improved quality until evaluated against a held-out benchmark that includes cases where official documentation is correct. Keep related experiments grouped across splits manually. Apple Silicon training is not included in this version.
 
 ## Private server
-Serve the HTML from your own web server or private network; e.g. `python -m http.server 8000 --bind 127.0.0.1`. On a remote server, bind to loopback and connect using an SSH tunnel: `ssh -L 8000:127.0.0.1:8000 user@host`. For GPU training, transfer approved JSONL via your own secure channel and run the training script on that server. Host and administrator trust still matter. The hosted public studio has no accounts, no remote compute, and no knowledge uploads. Managed isolated GPU workspaces are not implemented. See the MCP reference below.
+Serve the studio HTML from your own web server or private network; e.g. `python -m http.server 8000 --bind 127.0.0.1`. On a remote server, bind to loopback and connect using an SSH tunnel: `ssh -L 8000:127.0.0.1:8000 user@host`. For GPU training, transfer approved JSONL via your own secure channel and run the training script on that server. Host and administrator trust still matter. The hosted public studio has no accounts, no remote compute, and no knowledge uploads. Managed isolated GPU workspaces are not implemented. See the MCP reference below.
 
 ## Security
 No external assets, third-party scripts or analytics. CSP disables external connections. Never commit notes, data, adapters or model weights. The static hosting service can still receive ordinary HTTP request metadata. Do not consider browser storage encrypted or multi-user access control.
