@@ -1,0 +1,38 @@
+name: Test illustrative comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/demo.yml'
+      - 'demo-comparison.js'
+      - 'journey.js'
+      - 'index.html'
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test six scenarios and the full journey
+        run: |
+          node - <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+          const demo=require('./demo-comparison.js');
+          for(const [topic,key] of [['Keywords','keywords'],['Backlinks','links'],['Content','content'],['Strategy','process'],['Automation','automation'],['Growth','metrics']]){
+            const yes=demo.compare(topic,{[key]:true}),no=demo.compare(topic,{[key]:false}),skip=demo.compare(topic,{});
+            assert.equal(yes.before,no.before);assert.notEqual(yes.after,no.after);assert.equal(skip.before,skip.after);
+            console.log(topic,'passed');
+          }
+          function run(answers){
+            const nodes={};function el(){return {style:{},classList:{add(){},remove(){}},replaceChildren(){},addEventListener(){},textContent:'',value:''}}
+            const document={getElementById:id=>nodes[id]??(nodes[id]=el()),createElement:el,addEventListener(){}};
+            vm.runInNewContext(fs.readFileSync('journey.js','utf8'),{document,window:{scrollTo(){}},setTimeout:f=>f(),MiniMeDemo:demo});
+            for(const v of answers)nodes[v?'yes':'no'].onclick();
+            nodes.send.onclick();assert(nodes.before.textContent);assert(nodes.after.textContent);assert.match(nodes.status.textContent,/Illustrative comparison/);
+            return nodes.after.textContent;
+          }
+          assert.notEqual(run(Array(12).fill(true)),run([true,true,true,true,false,false,true,false,false,false,false,false]));
+          assert(run(Array(12).fill(false)));
+          console.log('Both interview paths and comparison passed without network access.');
+          JS
