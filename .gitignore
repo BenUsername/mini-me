@@ -1,0 +1,8 @@
+preferences*.jsonl
+drafts*.jsonl
+models/
+adapter/
+.venv/
+.vercel/
+__pycache__/
+
