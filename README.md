@@ -32,3 +32,21 @@ After training, install the MCP SDK in the same environment (`python -m pip inst
 ```
 Ask Claude to consult the `consult_judgment` tool when it encounters a strategy decision. The specialist can run offline after dependencies and weights are installed. Claude itself is a cloud service; information sent to Claude or returned through the MCP tool may be processed by its provider. Do not send confidential details to an external client unless authorized. The trained adapter is not an authority: retain independent evaluation and risk controls.
 
+
+## Private workspace (new)
+
+Download the repository ZIP, unzip it, and run `python3 workspace.py` (Python 3.9+ with SQLite FTS5). Open http://127.0.0.1:8765. No account, cloud API, or external dependencies are required to import, review, search or export. `./start.sh` also launches the workspace on macOS/Linux.
+
+1. Import ChatGPT `conversations.json`, Claude conversation JSON, exported Google Drive Docs as TXT/Markdown, Obsidian notes, pasted memory summaries and skill instructions. For large chat exports, use `python3 split_export.py conversations.json` first. The active ChatGPT branch is imported; unsupported formats are rejected. The correction heuristic proposes pairs, never automatically approves them. Skills are text context, not executable code.
+2. Review and edit pairs. Export approved JSONL or save it to the workspace. Local SQLite data defaults to `~/.mini-me`; use `--data /path/to/private/folder` for a separate workspace.
+3. Install Ollama, then `ollama pull qwen3:8b` and start Ollama if needed. The chat and draft generator call only localhost. `python3 workspace.py --model qwen3:8b` selects a model; other installed Ollama model tags work too. Qwen is a starting candidate, not proven less opinionated. The local chat retrieves relevant notes using SQLite FTS5 and adds recently approved preferences; it does not automatically fine-tune.
+4. Train using the reference DPO script above, then use the local MCP bridge. To use a trained model in the chat, package the compatible model/adapter for Ollama separately and select that model tag. Training and adapter integration are not one-click yet.
+
+### Private server
+Run the same workspace on a user-controlled server with Python and Ollama, bound to loopback. Use `ssh -L 8765:127.0.0.1:8765 user@server` and open the local URL. Use a separate OS account/data directory per person; do not expose the server directly to the internet. There is no managed signup, multi-tenant account service, browser automation, or live Google OAuth sync yet. Import exports manually. Only the public demo is hosted on Vercel; never commit private data. The local workspace assumes trusted OS users and is not encrypted at rest. An external MCP client may transmit tool responses to its provider.
+
+### Tests
+`python3 -m unittest -v test_workspace` verifies parsing, draft extraction, review, local retrieval, export and a mocked model call. It does not verify real model inference or training.
+
+### Compare and connect
+In Chat, use **Compare to base model** for two actual responses from the same installed model: one without personal context, the other with retrieved notes and approved preferences. This is a retrieval comparison, not a fine-tuning benchmark. For a private MCP search tool, install the optional MCP SDK and launch `python knowledge_mcp.py --data ~/.mini-me` using a compatible stdio MCP client. Be aware that external clients may transmit returned content to their providers. The tool is read-only.

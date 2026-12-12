@@ -7,3 +7,6 @@ adapter/
 __pycache__/
 
 .vercel
+
+workspace.sqlite3*
+mini-me-import/
