@@ -6,3 +6,4 @@ adapter/
 .vercel/
 __pycache__/
 
+.vercel

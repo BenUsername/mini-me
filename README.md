@@ -19,8 +19,16 @@ python train.py --model ./models/qwen3-4b --data preferences.jsonl --output ./ad
 Trainer uses DPO with LoRA and groups identical prompts in a seeded holdout. Model weights, dependencies and GPU must already be available to run offline. Do not claim improved quality until evaluated against a held-out benchmark that includes cases where official documentation is correct. Keep related experiments grouped across splits manually. Apple Silicon training is not included in this version.
 
 ## Private server
-Serve the HTML from your own web server or private network; e.g. `python -m http.server 8000 --bind 127.0.0.1`. On a remote server, bind to loopback and connect using an SSH tunnel: `ssh -L 8000:127.0.0.1:8000 user@host`. For GPU training, transfer approved JSONL via your own secure channel and run the training script on that server. Host and administrator trust still matter. The hosted public studio has no accounts, no remote compute, and no knowledge uploads. Managed isolated GPU workspaces and MCP integration are not implemented.
+Serve the HTML from your own web server or private network; e.g. `python -m http.server 8000 --bind 127.0.0.1`. On a remote server, bind to loopback and connect using an SSH tunnel: `ssh -L 8000:127.0.0.1:8000 user@host`. For GPU training, transfer approved JSONL via your own secure channel and run the training script on that server. Host and administrator trust still matter. The hosted public studio has no accounts, no remote compute, and no knowledge uploads. Managed isolated GPU workspaces are not implemented. See the MCP reference below.
 
 ## Security
 No external assets, third-party scripts or analytics. CSP disables external connections. Never commit notes, data, adapters or model weights. The static hosting service can still receive ordinary HTTP request metadata. Do not consider browser storage encrypted or multi-user access control.
+
+
+## Claude MCP integration
+After training, install the MCP SDK in the same environment (`python -m pip install 'mcp>=1.12,<2'`). The reference server loads only local model and adapter paths. It is untested with a trained adapter in this release. Add this to a compatible MCP client's local configuration, replacing all paths with absolute paths:
+```json
+{"mcpServers":{"private-judgment":{"command":"/path/to/.venv/bin/python","args":["/path/to/judgment_mcp.py","--model","/path/to/model","--adapter","/path/to/adapter"]}}}
+```
+Ask Claude to consult the `consult_judgment` tool when it encounters a strategy decision. The specialist can run offline after dependencies and weights are installed. Claude itself is a cloud service; information sent to Claude or returned through the MCP tool may be processed by its provider. Do not send confidential details to an external client unless authorized. The trained adapter is not an authority: retain independent evaluation and risk controls.
 

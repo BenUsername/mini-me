@@ -30,7 +30,9 @@ def main():
     if tok.pad_token is None: tok.pad_token=tok.eos_token
     model=AutoModelForCausalLM.from_pretrained(a.model,local_files_only=True,torch_dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16)
     config=DPOConfig(output_dir=a.output,per_device_train_batch_size=1,per_device_eval_batch_size=1,gradient_accumulation_steps=8,gradient_checkpointing=True,learning_rate=5e-6,num_train_epochs=1,max_length=1536,bf16=torch.cuda.is_bf16_supported(),fp16=not torch.cuda.is_bf16_supported(),eval_strategy='epoch',report_to='none',seed=a.seed)
-    trainer=DPOTrainer(model=model,args=config,processing_class=tok,train_dataset=Dataset.from_list(train),eval_dataset=Dataset.from_list(test),peft_config=LoraConfig(r=8,lora_alpha=16,target_modules='all-linear',task_type='CAUSAL_LM'))
+    def chat(rows):
+        return Dataset.from_list([{'prompt':[{'role':'user','content':r['prompt']}], 'chosen':[{'role':'assistant','content':r['chosen']}], 'rejected':[{'role':'assistant','content':r['rejected']}]} for r in rows])
+    trainer=DPOTrainer(model=model,args=config,processing_class=tok,train_dataset=chat(train),eval_dataset=chat(test),peft_config=LoraConfig(r=8,lora_alpha=16,target_modules='all-linear',task_type='CAUSAL_LM'))
     trainer.train(); trainer.save_model(a.output)
     print(trainer.evaluate())
 if __name__=='__main__': main()
