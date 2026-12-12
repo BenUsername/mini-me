@@ -1,0 +1,23 @@
+name: Live comparison smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-compare.yml'
+      - 'api/compare.js'
+      - 'journey.js'
+      - 'package.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify live homepage and model output
+        run: |
+          set -eu
+          curl -fsS --retry 4 --retry-delay 5 https://mini-me-ai.vercel.app/ | grep -q 'MINI ME READY'
+          curl -fsS --max-time 65 --retry 2 --retry-delay 5 https://mini-me-ai.vercel.app/api/compare -H 'Content-Type: application/json' -d '{"question":"A randomized test found readable keyword repetition improved qualified traffic by 12%. What should we do?","baselineSystem":"You are an SEO advisor. Answer briefly.","personalSystem":"You are an SEO advisor. Answer briefly. Prioritize controlled evidence and measure conversions."}' -o /tmp/comparison.json
+          python3 -c 'import json; d=json.load(open("/tmp/comparison.json")); assert d["before"].strip() and d["after"].strip(); print(json.dumps(d,indent=2))'
