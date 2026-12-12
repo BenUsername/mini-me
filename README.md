@@ -1,4 +1,4 @@
-# Private Judgment
+# Mini Me
 Open-source, local-first preference labeling and DPO training reference. No affiliation with Olesia. MIT licensed.
 
 ## Studio
